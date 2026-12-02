@@ -1,0 +1,332 @@
+/* css/styles.css */
+
+/* ---------- 1. Design tokens (blue + brown theme) ---------- */
+:root {
+  --ink: #1e2a3a;          /* deep navy: text, footer, callout */
+  --muted: #4a5565;        /* slate: secondary text */
+  --bg: #f6f0e6;           /* warm cream page background */
+  --surface: #fffdf9;      /* off-white cards */
+  --line: #e2d6c3;         /* sand borders */
+  --tint: #efe3d0;         /* light sand: hero, hovers */
+  --accent: #1d4e89;       /* blue: buttons, focus rings */
+  --accent-dark: #123a6b;  /* darker blue: links, hover */
+  --brown: #7b4a2d;        /* brown: brand, tags */
+  --radius: 1rem;
+  --max-width: 72rem;
+  --gutter: clamp(1rem, 4vw, 2rem);
+  --font: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --font-display: Georgia, "Times New Roman", serif;
+}
+
+/* ---------- 2. Reset & base ---------- */
+*, *::before, *::after { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  min-block-size: 100dvh;
+  display: grid;
+  grid-template-rows: auto 1fr auto;   /* header / main / footer: footer sticks to bottom */
+  font-family: var(--font);
+  color: var(--ink);
+  background: var(--bg);
+  line-height: 1.6;
+  font-size: clamp(1rem, 0.95rem + 0.25vw, 1.125rem);
+}
+
+img { max-inline-size: 100%; display: block; }
+ul { list-style: none; margin: 0; padding: 0; }
+h1, h2, h3 { line-height: 1.2; margin-block: 0 0.5em; text-wrap: balance; }
+h1 { font-size: clamp(1.9rem, 1.2rem + 3.5vw, 3.25rem); }
+h2 { font-size: clamp(1.4rem, 1.1rem + 1.2vw, 2rem); }
+h1, h2, h3, .brand { font-family: var(--font-display); }
+a { color: var(--accent-dark); }
+
+:focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 3px;
+}
+
+.container {
+  inline-size: min(100% - 2 * var(--gutter), var(--max-width));
+  margin-inline: auto;
+}
+
+.skip-link {
+  position: absolute;
+  inset-inline-start: 1rem;
+  inset-block-start: -4rem;
+  background: var(--ink);
+  color: #fff;
+  padding: 0.5rem 1rem;
+  border-radius: 0.5rem;
+  z-index: 100;
+  &:focus { inset-block-start: 1rem; }
+}
+
+/* ---------- 3. Header & nav ---------- */
+.site-header {
+  position: sticky;
+  inset-block-start: 0;
+  z-index: 50;
+  background: color-mix(in srgb, var(--surface) 90%, transparent);
+  backdrop-filter: blur(8px);
+  border-block-end: 1px solid var(--line);
+}
+
+.header-inner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem 1rem;
+  padding-block: 0.75rem;
+}
+
+.brand {
+  font-weight: 800;
+  font-size: 1.4rem;
+  text-decoration: none;
+  color: var(--ink);
+  span { color: var(--brown); }
+}
+
+.nav-toggle {
+  font: inherit;
+  padding: 0.5rem 1rem;
+  border: 1px solid var(--ink);
+  border-radius: 999px;
+  background: transparent;
+  color: var(--ink);
+  cursor: pointer;
+}
+
+.primary-nav {
+  inline-size: 100%;           /* mobile: full-width row under the logo */
+  ul {
+    display: flex;
+    flex-direction: column;
+    gap: 0.25rem;
+  }
+  a {
+    display: block;
+    padding: 0.6rem 0.75rem;
+    border-radius: 0.5rem;
+    text-decoration: none;
+    color: var(--ink);
+    &:hover { background: var(--tint); }
+    &[aria-current="page"] { font-weight: 700; color: var(--accent-dark); }
+  }
+}
+
+/* Progressive enhancement: JS adds .js to <html>, so without JS the menu stays visible */
+.js .primary-nav { display: none; }
+.js .primary-nav.is-open { display: block; }
+
+/* ---------- 4. Hero & search form ---------- */
+.hero {
+  padding-block: clamp(2rem, 6vw, 5rem);
+  background:
+    radial-gradient(circle at 85% 10%, color-mix(in srgb, var(--accent) 18%, transparent), transparent 45%),
+    linear-gradient(160deg, var(--tint), var(--bg));
+}
+
+.lead {
+  max-inline-size: 40rem;
+  color: var(--muted);
+  font-size: 1.15em;
+}
+
+.search {
+  display: grid;
+  gap: 1rem;
+  margin-block-start: 1.5rem;
+  padding: 1rem;
+  background: var(--surface);
+  border-radius: var(--radius);
+  border: 1px solid var(--line);
+  box-shadow: 0 10px 30px -15px rgb(30 42 58 / 0.35);
+}
+
+.field {
+  display: grid;
+  gap: 0.25rem;
+  label { font-size: 0.85rem; font-weight: 600; color: var(--muted); }
+  select {
+    font: inherit;
+    padding: 0.65rem;
+    border: 1px solid var(--line);
+    border-radius: 0.5rem;
+    background: #fff;
+    color: var(--ink);
+  }
+}
+
+.btn {
+  font: inherit;
+  font-weight: 700;
+  padding: 0.75rem 1.5rem;
+  border: 2px solid var(--accent);
+  border-radius: 999px;
+  background: var(--accent);
+  color: #fff;
+  cursor: pointer;
+  text-align: center;
+  text-decoration: none;
+  display: inline-block;
+  transition: background 0.2s, transform 0.2s;
+  &:hover { background: var(--accent-dark); border-color: var(--accent-dark); }
+  &:active { transform: scale(0.98); }
+}
+.btn--ghost {
+  background: transparent;
+  color: var(--accent-dark);
+  &:hover { color: #fff; }
+}
+
+/* ---------- 5. Page layout: content + aside ---------- */
+.layout {
+  display: grid;
+  gap: 2rem;
+  padding-block: 2.5rem;
+}
+.layout-content { display: grid; gap: 3rem; min-inline-size: 0; }
+
+.note {
+  font-size: 0.9rem;
+  color: var(--muted);
+  font-style: italic;
+}
+
+/* Chips & neighbourhood links */
+.chips, .hoods {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+  a {
+    display: inline-block;
+    padding: 0.5rem 1rem;
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    background: var(--surface);
+    text-decoration: none;
+    color: var(--ink);
+    transition: border-color 0.2s, background 0.2s;
+    &:hover { border-color: var(--brown); background: var(--tint); }
+  }
+}
+
+/* ---------- 6. Event cards ---------- */
+.cards {
+  display: grid;
+  /* As many columns as fit, each at least 15rem wide */
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr));
+  gap: 1.25rem;
+}
+
+.event-card {
+  container-type: inline-size;   /* lets @container below react to the card's own width */
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  overflow: hidden;
+  transition: transform 0.2s, box-shadow 0.2s;
+  &:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 12px 24px -12px rgb(30 42 58 / 0.3);
+  }
+}
+
+.event-card__media {
+  aspect-ratio: 16 / 9;
+  /* Low saturation + low lightness turns an orange hue into brown */
+  background: linear-gradient(135deg,
+    hsl(var(--hue) 45% 45%),
+    hsl(calc(var(--hue) + 20) 50% 28%));
+}
+
+.event-card__body { padding: 1rem; }
+
+.tag {
+  margin: 0 0 0.25rem;
+  font-size: 0.8rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--brown);
+}
+
+.meta {
+  margin: 0.75rem 0 0;
+  display: grid;
+  gap: 0.25rem;
+  font-size: 0.9rem;
+  div { display: flex; gap: 0.5rem; }
+  dt { font-weight: 600; color: var(--muted); min-inline-size: 3.5rem; }
+  dd { margin: 0; }
+}
+
+/* Container query: if a card is wide, use a wider image crop */
+@container (min-width: 28rem) {
+  .event-card__media { aspect-ratio: 21 / 9; }
+}
+
+/* ---------- 7. Callout ---------- */
+.callout {
+  padding: 1.5rem;
+  border-radius: var(--radius);
+  background: var(--ink);
+  color: #fff;
+  .btn--ghost { color: #fff; border-color: #fff; }
+  .btn--ghost:hover { background: #fff; color: var(--ink); }
+}
+
+/* ---------- 8. Plugin widget ---------- */
+.widget {
+  padding: 1.25rem;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  h2 { font-size: 1.1rem; }
+}
+.widget__temp { font-size: 2.5rem; font-weight: 800; margin: 0; }
+.widget__desc { margin: 0 0 0.5rem; color: var(--muted); }
+.widget__credit { font-size: 0.8rem; margin: 0; color: var(--muted); }
+
+/* ---------- 9. About & footer ---------- */
+.about { padding-block-end: 3rem; max-inline-size: 50rem; }
+
+.site-footer {
+  background: var(--ink);
+  color: #e5e7eb;
+  padding-block: 1.5rem;
+  a { color: #fff; }
+}
+.footer-inner {
+  display: grid;
+  gap: 1rem;
+  ul { display: flex; flex-wrap: wrap; gap: 1rem; }
+  p { margin: 0; }
+}
+
+/* ---------- 10. Breakpoints (mobile-first, so only min-width) ---------- */
+@media (min-width: 40rem) {
+  .search { grid-template-columns: 1fr 1fr auto; align-items: end; }
+  .footer-inner { grid-template-columns: 1fr auto; align-items: center; }
+}
+
+@media (min-width: 52rem) {
+  .nav-toggle { display: none; }
+  .primary-nav { inline-size: auto; }
+  .js .primary-nav { display: block; }   /* always visible on desktop */
+  .primary-nav ul { flex-direction: row; }
+}
+
+@media (min-width: 64rem) {
+  .layout { grid-template-columns: 1fr 18rem; align-items: start; }
+  .layout-aside { position: sticky; inset-block-start: 5.5rem; }
+}
+
+/* ---------- 11. Respect user preferences ---------- */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { transition: none !important; }
+}
